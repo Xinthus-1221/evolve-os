@@ -1,0 +1,743 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-brand-soft: var(--brand-soft);
+
+  /* Dual-theme expressive accents */
+  --color-aurora-emerald: var(--accent-emerald);
+  --color-aurora-cyan: var(--accent-cyan);
+  --color-aurora-violet: var(--accent-violet);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+
+/* ============================================================================
+   LIGHT THEME — NEUMORPHISM + GLASSMORPHISM
+   Elegant, soft, peaceful, premium tactile workspace
+   ============================================================================ */
+:root {
+  --background: #f1f3ef;
+  --background-secondary: #e9ede7;
+  --foreground: #27332d;
+
+  --card: #f7f8f5;
+  --card-foreground: #27332d;
+
+  --popover: rgba(255, 255, 255, 0.78);
+  --popover-foreground: #27332d;
+
+  /* Sage accent with accessible foreground pair */
+  --primary: #5e9478;
+  --primary-fill: #8bb9a1;
+  --primary-foreground: #ffffff;
+  --accent-emerald: #8bb9a1;
+  --accent-cyan: #a5c9de;
+  --accent-violet: #b8a8db;
+
+  /* Soft surface hierarchy */
+  --secondary: #e9ede7;
+  --secondary-foreground: #27332d;
+  --muted: #e9ede7;
+  --muted-foreground: #66736c;
+  --accent: #e5eae2;
+  --accent-foreground: #27332d;
+
+  --destructive: #c44a4a;
+  --destructive-foreground: #ffffff;
+
+  --border: rgba(163, 174, 162, 0.28);
+  --input: rgba(163, 174, 162, 0.32);
+  --ring: #72a58b;
+
+  --sidebar: #e9ede7;
+  --sidebar-foreground: #4c5952;
+  --sidebar-border: rgba(163, 174, 162, 0.28);
+  --sidebar-accent: rgba(255, 255, 255, 0.55);
+  --sidebar-accent-foreground: #27332d;
+
+  --brand-soft: rgba(139, 185, 161, 0.2);
+
+  /* Dual-theme elevation tokens */
+  --surface-shadow:
+    7px 7px 16px rgba(163, 174, 162, 0.25),
+    -7px -7px 16px rgba(255, 255, 255, 0.85);
+  --surface-shadow-hover:
+    9px 9px 20px rgba(163, 174, 162, 0.32),
+    -8px -8px 18px rgba(255, 255, 255, 0.92);
+  --control-shadow:
+    3px 3px 8px rgba(163, 174, 162, 0.26),
+    -3px -3px 8px rgba(255, 255, 255, 0.86);
+  --inset-shadow:
+    inset 3px 3px 7px rgba(163, 174, 162, 0.26),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.88);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --glass-shadow:
+    0 12px 32px rgba(102, 118, 106, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  --primary-btn-bg: linear-gradient(135deg, #6da286 0%, #8bb9a1 100%);
+  --primary-btn-shadow:
+    4px 4px 12px rgba(110, 152, 129, 0.32),
+    -3px -3px 10px rgba(255, 255, 255, 0.75);
+  --nav-active-bg: #f7f8f5;
+  --nav-active-shadow:
+    4px 4px 10px rgba(163, 174, 162, 0.24),
+    -4px -4px 10px rgba(255, 255, 255, 0.88);
+  --progress-track-bg: #e6ebe3;
+  --progress-fill-bg: linear-gradient(90deg, #8bb9a1 0%, #a5c9de 100%);
+  --progress-glow: none;
+  --logo-bg: linear-gradient(135deg, #74a98e 0%, #94c1ab 100%);
+  --logo-shadow:
+    3px 3px 8px rgba(114, 158, 134, 0.3),
+    -2px -2px 6px rgba(255, 255, 255, 0.8);
+}
+
+/* ============================================================================
+   DARK THEME — CYBER NEUMORPHISM (Floating glass + electric cyan glow)
+   ============================================================================ */
+.dark {
+  --background: #090f1a;
+  --background-secondary: #0c1422;
+  --foreground: #f2f7fc;
+
+  --card: #101929;
+  --card-foreground: #f2f7fc;
+
+  --popover: rgba(13, 21, 35, 0.94);
+  --popover-foreground: #f2f7fc;
+
+  --primary: #22d3ee;
+  --primary-fill: #22d3ee;
+  --primary-foreground: #03151c;
+  --accent-emerald: #22d3ee;
+  --accent-cyan: #38bdf8;
+  --accent-violet: #a78bfa;
+
+  --secondary: #141f33;
+  --secondary-foreground: #f2f7fc;
+  --muted: #141f33;
+  --muted-foreground: #8fa1ba;
+  --accent: #18253d;
+  --accent-foreground: #f2f7fc;
+
+  --destructive: #f87171;
+  --destructive-foreground: #18080a;
+
+  --border: rgba(125, 162, 210, 0.14);
+  --input: rgba(125, 162, 210, 0.15);
+  --ring: #22d3ee;
+
+  --sidebar: #0d1625;
+  --sidebar-foreground: #96a8c2;
+  --sidebar-border: rgba(125, 162, 210, 0.14);
+  --sidebar-accent: rgba(34, 211, 238, 0.08);
+  --sidebar-accent-foreground: #f2f7fc;
+
+  --brand-soft: rgba(34, 211, 238, 0.14);
+
+  /* Cyber-Neumorphic dual-shadow elevation tokens */
+  --surface-shadow:
+    10px 10px 24px rgba(0, 0, 0, 0.56),
+    -4px -4px 16px rgba(56, 189, 248, 0.035),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --surface-shadow-hover:
+    12px 12px 28px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(34, 211, 238, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --control-shadow:
+    5px 5px 12px rgba(0, 0, 0, 0.48),
+    -2px -2px 8px rgba(56, 189, 248, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --inset-shadow:
+    inset 3px 3px 8px rgba(0, 0, 0, 0.55),
+    inset -2px -2px 6px rgba(56, 189, 248, 0.045);
+  --glass-bg: rgba(13, 21, 35, 0.92);
+  --glass-border: rgba(34, 211, 238, 0.2);
+  --glass-shadow:
+    14px 14px 34px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --primary-btn-bg: linear-gradient(135deg, #22d3ee 0%, #38bdf8 100%);
+  --primary-btn-shadow:
+    0 0 22px rgba(34, 211, 238, 0.34),
+    0 6px 16px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  --nav-active-bg: linear-gradient(
+    90deg,
+    rgba(34, 211, 238, 0.22) 0%,
+    rgba(34, 211, 238, 0.06) 100%
+  );
+  --nav-active-shadow:
+    0 0 22px rgba(34, 211, 238, 0.22),
+    inset 0 0 0 1px rgba(34, 211, 238, 0.45);
+  --progress-track-bg: #0b1220;
+  --progress-fill-bg: linear-gradient(90deg, #06b6d4 0%, #22d3ee 65%, #38bdf8 100%);
+  --progress-glow: 0 0 12px rgba(34, 211, 238, 0.5);
+  --logo-bg: linear-gradient(135deg, #22d3ee 0%, #0ea5e9 100%);
+  --logo-shadow:
+    0 0 20px rgba(34, 211, 238, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+  /* Soft atmospheric radial tints */
+  --aurora-1: rgba(34, 211, 238, 0.09);
+  --aurora-2: rgba(56, 189, 248, 0.07);
+  --aurora-3: rgba(139, 92, 246, 0.06);
+}
+
+/* --- 1. Midnight Glass (#0B0D12 / #151923 / #8B5CF6) --- */
+.dark[data-dark-style="midnight"] {
+  --background: #0b0d12;
+  --background-secondary: #10131c;
+  --card: rgba(21, 25, 35, 0.78);
+  --popover: rgba(16, 19, 28, 0.88);
+  --primary: #8b5cf6;
+  --primary-fill: #8b5cf6;
+  --primary-foreground: #ffffff;
+  --accent-emerald: #8b5cf6;
+  --accent-cyan: #6366f1;
+  --accent-violet: #c084fc;
+  --ring: #8b5cf6;
+  --sidebar: rgba(14, 17, 25, 0.78);
+  --sidebar-border: rgba(139, 92, 246, 0.14);
+  --border: rgba(255, 255, 255, 0.09);
+  --brand-soft: rgba(139, 92, 246, 0.16);
+  --glass-bg: rgba(21, 25, 35, 0.82);
+  --primary-btn-bg: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+  --primary-btn-shadow: 0 6px 22px rgba(139, 92, 246, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --nav-active-bg: linear-gradient(90deg, rgba(139, 92, 246, 0.2) 0%, rgba(99, 102, 241, 0.08) 100%);
+  --nav-active-shadow: 0 0 22px rgba(139, 92, 246, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --progress-fill-bg: linear-gradient(90deg, #6366f1 0%, #8b5cf6 55%, #c084fc 100%);
+  --progress-glow: 0 0 12px rgba(139, 92, 246, 0.48);
+  --logo-bg: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+  --logo-shadow: 0 0 20px rgba(139, 92, 246, 0.38);
+  --aurora-1: rgba(139, 92, 246, 0.18);
+  --aurora-2: rgba(99, 102, 241, 0.14);
+  --aurora-3: rgba(192, 132, 252, 0.11);
+}
+
+/* --- 2. Minimal Obsidian (#090909 / #171717 / #FFFFFF) --- */
+.dark[data-dark-style="obsidian"] {
+  --background: #090909;
+  --background-secondary: #111111;
+  --card: #171717;
+  --popover: rgba(20, 20, 20, 0.94);
+  --primary: #ffffff;
+  --primary-fill: #ffffff;
+  --primary-foreground: #090909;
+  --accent-emerald: #e4e4e7;
+  --accent-cyan: #a1a1aa;
+  --accent-violet: #d4d4d8;
+  --muted-foreground: #8f8f96;
+  --ring: #ffffff;
+  --sidebar: #0e0e0e;
+  --sidebar-border: #222222;
+  --border: #262626;
+  --input: #2c2c2c;
+  --brand-soft: rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(20, 20, 20, 0.9);
+  --glass-border: #2b2b2b;
+  --surface-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --surface-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.22);
+  --primary-btn-bg: linear-gradient(180deg, #ffffff 0%, #e4e4e7 100%);
+  --primary-btn-shadow: 0 4px 14px rgba(255, 255, 255, 0.12);
+  --nav-active-bg: #1e1e1e;
+  --nav-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --progress-fill-bg: linear-gradient(90deg, #d4d4d8 0%, #ffffff 100%);
+  --progress-glow: none;
+  --logo-bg: linear-gradient(180deg, #ffffff 0%, #d4d4d8 100%);
+  --logo-shadow: none;
+  --aurora-1: rgba(255, 255, 255, 0.025);
+  --aurora-2: rgba(255, 255, 255, 0.015);
+  --aurora-3: transparent;
+}
+
+/* --- 3. Cyber Neon (#080D18 / #111C2E / #00D9FF) --- */
+.dark[data-dark-style="cyber"] {
+  --background: #080d18;
+  --background-secondary: #0c1524;
+  --card: rgba(17, 28, 46, 0.78);
+  --popover: rgba(12, 21, 36, 0.9);
+  --primary: #00d9ff;
+  --primary-fill: #00d9ff;
+  --primary-foreground: #04131c;
+  --accent-emerald: #00d9ff;
+  --accent-cyan: #22d3ee;
+  --accent-violet: #38bdf8;
+  --ring: #00d9ff;
+  --sidebar: rgba(10, 18, 32, 0.8);
+  --sidebar-border: rgba(0, 217, 255, 0.14);
+  --border: rgba(0, 217, 255, 0.13);
+  --brand-soft: rgba(0, 217, 255, 0.14);
+  --glass-bg: rgba(14, 24, 42, 0.84);
+  --glass-border: rgba(0, 217, 255, 0.18);
+  --primary-btn-bg: linear-gradient(135deg, #00d9ff 0%, #0ea5e9 100%);
+  --primary-btn-shadow: 0 6px 24px rgba(0, 217, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  --nav-active-bg: linear-gradient(90deg, rgba(0, 217, 255, 0.18) 0%, rgba(14, 165, 233, 0.06) 100%);
+  --nav-active-shadow: 0 0 22px rgba(0, 217, 255, 0.2), inset 0 1px 0 rgba(0, 217, 255, 0.16);
+  --progress-fill-bg: linear-gradient(90deg, #00d9ff 0%, #38bdf8 100%);
+  --progress-glow: 0 0 14px rgba(0, 217, 255, 0.52);
+  --logo-bg: linear-gradient(135deg, #00d9ff 0%, #0284c7 100%);
+  --logo-shadow: 0 0 22px rgba(0, 217, 255, 0.38);
+  --aurora-1: rgba(0, 217, 255, 0.15);
+  --aurora-2: rgba(14, 165, 233, 0.12);
+  --aurora-3: rgba(56, 189, 248, 0.08);
+}
+
+/* --- 4. Emerald Luxe (#0B100E / #151F1A / #10B981) --- */
+.dark[data-dark-style="emerald"] {
+  --background: #0b100e;
+  --background-secondary: #101815;
+  --card: rgba(21, 31, 26, 0.84);
+  --popover: rgba(16, 24, 21, 0.92);
+  --primary: #10b981;
+  --primary-fill: #10b981;
+  --primary-foreground: #031911;
+  --accent-emerald: #10b981;
+  --accent-cyan: #34d399;
+  --accent-violet: #6ee7b7;
+  --ring: #10b981;
+  --sidebar: rgba(13, 20, 17, 0.82);
+  --sidebar-border: rgba(16, 185, 129, 0.14);
+  --border: rgba(255, 255, 255, 0.08);
+  --brand-soft: rgba(16, 185, 129, 0.15);
+  --glass-bg: rgba(18, 28, 23, 0.86);
+  --glass-border: rgba(16, 185, 129, 0.16);
+  --primary-btn-bg: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  --primary-btn-shadow: 0 6px 22px rgba(16, 185, 129, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  --nav-active-bg: linear-gradient(90deg, rgba(16, 185, 129, 0.18) 0%, rgba(52, 211, 153, 0.05) 100%);
+  --nav-active-shadow: 0 0 20px rgba(16, 185, 129, 0.16), inset 0 1px 0 rgba(16, 185, 129, 0.14);
+  --progress-fill-bg: linear-gradient(90deg, #059669 0%, #10b981 55%, #34d399 100%);
+  --progress-glow: 0 0 12px rgba(16, 185, 129, 0.42);
+  --logo-bg: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  --logo-shadow: 0 0 18px rgba(16, 185, 129, 0.3);
+  --aurora-1: rgba(16, 185, 129, 0.14);
+  --aurora-2: rgba(5, 150, 105, 0.1);
+  --aurora-3: rgba(52, 211, 153, 0.07);
+}
+
+/* --- 5. Deep Ocean (#080F1C / #121D30 / #3B82F6) --- */
+.dark[data-dark-style="ocean"] {
+  --background: #080f1c;
+  --background-secondary: #0d1729;
+  --card: rgba(18, 29, 48, 0.8);
+  --popover: rgba(13, 23, 41, 0.9);
+  --primary: #3b82f6;
+  --primary-fill: #3b82f6;
+  --primary-foreground: #ffffff;
+  --accent-emerald: #3b82f6;
+  --accent-cyan: #60a5fa;
+  --accent-violet: #818cf8;
+  --ring: #3b82f6;
+  --sidebar: rgba(11, 20, 36, 0.82);
+  --sidebar-border: rgba(59, 130, 246, 0.15);
+  --border: rgba(255, 255, 255, 0.09);
+  --brand-soft: rgba(59, 130, 246, 0.16);
+  --glass-bg: rgba(16, 26, 44, 0.86);
+  --glass-border: rgba(59, 130, 246, 0.16);
+  --primary-btn-bg: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+  --primary-btn-shadow: 0 6px 22px rgba(59, 130, 246, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  --nav-active-bg: linear-gradient(90deg, rgba(59, 130, 246, 0.2) 0%, rgba(99, 102, 241, 0.08) 100%);
+  --nav-active-shadow: 0 0 22px rgba(59, 130, 246, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --progress-fill-bg: linear-gradient(90deg, #3b82f6 0%, #60a5fa 55%, #818cf8 100%);
+  --progress-glow: 0 0 12px rgba(59, 130, 246, 0.45);
+  --logo-bg: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+  --logo-shadow: 0 0 18px rgba(59, 130, 246, 0.34);
+  --aurora-1: rgba(59, 130, 246, 0.15);
+  --aurora-2: rgba(99, 102, 241, 0.12);
+  --aurora-3: rgba(96, 165, 250, 0.08);
+}
+
+/* --- 6. Graphite + Orange (#101010 / #1C1C1C / #FF7849) --- */
+.dark[data-dark-style="graphite"] {
+  --background: #101010;
+  --background-secondary: #161616;
+  --card: #1c1c1c;
+  --popover: rgba(24, 24, 24, 0.94);
+  --primary: #ff7849;
+  --primary-fill: #ff7849;
+  --primary-foreground: #140804;
+  --accent-emerald: #ff7849;
+  --accent-cyan: #fb923c;
+  --accent-violet: #fdba74;
+  --muted-foreground: #9a9a9e;
+  --ring: #ff7849;
+  --sidebar: #141414;
+  --sidebar-border: #262626;
+  --border: #2a2a2a;
+  --input: #303030;
+  --brand-soft: rgba(255, 120, 73, 0.15);
+  --glass-bg: rgba(26, 26, 26, 0.9);
+  --glass-border: rgba(255, 120, 73, 0.18);
+  --surface-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+  --surface-shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 120, 73, 0.3);
+  --primary-btn-bg: linear-gradient(135deg, #ff7849 0%, #f97316 100%);
+  --primary-btn-shadow: 0 6px 20px rgba(255, 120, 73, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --nav-active-bg: linear-gradient(90deg, rgba(255, 120, 73, 0.2) 0%, rgba(249, 115, 22, 0.06) 100%);
+  --nav-active-shadow: 0 0 18px rgba(255, 120, 73, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --progress-fill-bg: linear-gradient(90deg, #f97316 0%, #ff7849 60%, #fdba74 100%);
+  --progress-glow: 0 0 12px rgba(255, 120, 73, 0.4);
+  --logo-bg: linear-gradient(135deg, #ff7849 0%, #ea580c 100%);
+  --logo-shadow: 0 0 18px rgba(255, 120, 73, 0.3);
+  --aurora-1: rgba(255, 120, 73, 0.09);
+  --aurora-2: rgba(249, 115, 22, 0.05);
+  --aurora-3: transparent;
+}
+
+/* ============================================================================
+   BASE & ACCESSIBILITY
+   ============================================================================ */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: hidden;
+    transition: background-color 280ms ease, color 220ms ease;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+/* ============================================================================
+   DUAL-THEME COMPONENT UTILITIES
+   ============================================================================ */
+.eos-surface {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--surface-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition:
+    background-color 240ms ease,
+    border-color 200ms ease,
+    box-shadow 220ms ease,
+    transform 180ms ease;
+}
+
+.eos-surface-hover:hover {
+  box-shadow: var(--surface-shadow-hover);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+}
+
+.dark .eos-surface-hover:hover {
+  background-color: color-mix(in srgb, var(--card) 94%, white 6%);
+}
+
+.eos-glass {
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.eos-sidebar {
+  background-color: var(--sidebar);
+  border-color: var(--sidebar-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition:
+    width 220ms ease-out,
+    background-color 260ms ease,
+    border-color 220ms ease;
+}
+
+.eos-inset {
+  background-color: var(--background-secondary);
+  box-shadow: var(--inset-shadow);
+  border: 1px solid transparent;
+  transition: box-shadow 180ms ease, border-color 180ms ease, background-color 220ms ease;
+}
+
+.dark .eos-inset {
+  background-color: var(--background-secondary);
+  border-color: rgba(255, 255, 255, 0.045);
+}
+
+.eos-btn-primary {
+  background-image: var(--primary-btn-bg);
+  color: var(--primary-foreground);
+  box-shadow: var(--primary-btn-shadow);
+  border: 1px solid transparent;
+  transition: filter 160ms ease, transform 120ms ease, box-shadow 180ms ease;
+}
+
+.eos-btn-primary:hover {
+  filter: brightness(1.05);
+}
+
+.eos-btn-primary:active {
+  transform: scale(0.98);
+  box-shadow: var(--inset-shadow);
+}
+
+.eos-btn-raised {
+  background-color: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  box-shadow: var(--control-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 180ms ease, transform 120ms ease;
+}
+
+.eos-btn-raised:hover {
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+}
+
+.eos-btn-raised:active {
+  box-shadow: var(--inset-shadow);
+  transform: scale(0.985);
+}
+
+.eos-nav-active {
+  background: var(--nav-active-bg);
+  box-shadow: var(--nav-active-shadow);
+  border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
+  color: var(--foreground);
+}
+
+.eos-logo-mark {
+  background-image: var(--logo-bg);
+  box-shadow: var(--logo-shadow);
+}
+
+.eos-progress-track {
+  background-color: var(--progress-track-bg);
+  box-shadow: var(--inset-shadow);
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+.eos-progress-fill {
+  background-image: var(--progress-fill-bg);
+  box-shadow: var(--progress-glow);
+  border-radius: 9999px;
+  transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================================
+   DARK FOREST + EMERALD NEUMORPHISM (Scoped to Journal editorial workspace)
+   ============================================================================ */
+.dark .journal-forest {
+  --background: #08110d;
+  --background-secondary: #0c1712;
+  --foreground: #e5f3ea;
+  --card: #122019;
+  --card-foreground: #e5f3ea;
+  --primary: #10b981;
+  --primary-fill: #10b981;
+  --primary-foreground: #03150e;
+  --muted: #192a20;
+  --muted-foreground: #91a99a;
+  --accent: #192a20;
+  --accent-foreground: #e5f3ea;
+  --border: #263c30;
+  --input: #263c30;
+  --ring: #34d399;
+  --brand-soft: rgba(16, 185, 129, 0.14);
+  --surface-shadow:
+    9px 9px 22px rgba(2, 7, 5, 0.62),
+    -4px -4px 14px rgba(52, 211, 153, 0.035),
+    inset 0 1px 0 rgba(110, 231, 183, 0.07);
+  --surface-shadow-hover:
+    10px 10px 24px rgba(2, 7, 5, 0.68),
+    0 0 0 1px rgba(16, 185, 129, 0.28),
+    inset 0 1px 0 rgba(110, 231, 183, 0.1);
+  --inset-shadow:
+    inset 3px 3px 8px rgba(2, 8, 5, 0.58),
+    inset -2px -2px 6px rgba(52, 211, 153, 0.035);
+  --primary-btn-bg: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  --primary-btn-shadow:
+    0 0 20px rgba(16, 185, 129, 0.26),
+    0 6px 14px rgba(0, 0, 0, 0.4);
+  --nav-active-bg: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.18) 0%,
+    rgba(25, 42, 32, 0.92) 100%
+  );
+  --nav-active-shadow:
+    0 0 18px rgba(16, 185, 129, 0.14),
+    inset 0 0 0 1px rgba(52, 211, 153, 0.35);
+}
+
+.journal-forest-editor {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--surface-shadow);
+}
+
+.dark .journal-forest-editor {
+  background-color: #101d16;
+  border-color: #263c30;
+}
+
+.journal-prompt-card {
+  background: linear-gradient(
+    135deg,
+    rgba(139, 185, 161, 0.16) 0%,
+    rgba(247, 248, 245, 0.96) 65%
+  );
+  border: 1px solid var(--border);
+  box-shadow: var(--surface-shadow);
+}
+
+.dark .journal-prompt-card {
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.16) 0%,
+    rgba(18, 32, 25, 0.94) 55%,
+    rgba(12, 23, 18, 0.96) 100%
+  );
+  border-color: rgba(52, 211, 153, 0.22);
+}
+
+/* ============================================================================
+   DARK-MODE AURORA BACKGROUND (positioned strictly behind the UI)
+   ============================================================================ */
+.eos-aurora-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.dark .eos-aurora-layer {
+  opacity: 1;
+}
+
+.eos-aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  will-change: transform;
+}
+
+.eos-aurora-emerald {
+  top: -14%;
+  left: -8%;
+  height: 46vw;
+  width: 46vw;
+  max-height: 560px;
+  max-width: 560px;
+  background: radial-gradient(circle, var(--aurora-1) 0%, transparent 70%);
+}
+
+.eos-aurora-cyan {
+  top: 18%;
+  right: -10%;
+  height: 44vw;
+  width: 44vw;
+  max-height: 540px;
+  max-width: 540px;
+  background: radial-gradient(circle, var(--aurora-2) 0%, transparent 70%);
+}
+
+.eos-aurora-violet {
+  bottom: -18%;
+  left: 26%;
+  height: 48vw;
+  width: 48vw;
+  max-height: 580px;
+  max-width: 580px;
+  background: radial-gradient(circle, var(--aurora-3) 0%, transparent 70%);
+}
+
+/* Subtle tactile radial warmth in light mode */
+.eos-light-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 420ms ease;
+  background:
+    radial-gradient(60% 50% at 10% 0%, rgba(139, 185, 161, 0.12) 0%, transparent 70%),
+    radial-gradient(50% 45% at 95% 15%, rgba(165, 201, 222, 0.11) 0%, transparent 70%),
+    radial-gradient(55% 45% at 50% 100%, rgba(184, 168, 219, 0.09) 0%, transparent 70%);
+}
+
+.dark .eos-light-ambient {
+  opacity: 0;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted-foreground) 32%, transparent);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--muted-foreground) 52%, transparent);
+}
